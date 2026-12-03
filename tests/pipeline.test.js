@@ -103,5 +103,15 @@ test("extraction guardrails, caching, expiry, review, source failure isolation",
   const r4 = await run(args);
   assert.strictEqual(r4.ok, false);
   assert.strictEqual(fs.statSync(p("feed.json")).mtimeMs, sizeBefore);
+
+  // model failing on every post (e.g. no API credits) must fail the run and keep the feed
+  fs.writeFileSync(p("sources.json"), JSON.stringify([{ id: "good", name: "Good", tier: "aggregator", type: "wp", url: base + "/cat/" }]));
+  const failing = async () => { throw new Error("400 credit balance is too low"); };
+  const r5 = await run({ ...args, statePath: p("fresh-state.json"), llm: failing });
+  assert.strictEqual(r5.ok, false);
+  assert.strictEqual(r5.status[0].ok, false);
+  assert.match(r5.status[0].error, /credit balance/);
+  assert.strictEqual(fs.statSync(p("feed.json")).mtimeMs, sizeBefore);
+  assert.ok(!fs.existsSync(p("fresh-state.json")));
   s.closeAllConnections(); s.close();
 });

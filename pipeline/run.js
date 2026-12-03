@@ -70,10 +70,19 @@ async function run(opts) {
           all.push(...entries); st.posts_extracted++;
         } catch (e) { st.posts_failed++; st.error = `extraction: ${e.message}`.slice(0, 200); }
       });
-      st.ok = true;
+      // Every attempted extraction failed: the source is not healthy, even if it was fetched fine.
+      st.ok = !(batch.length > 0 && st.posts_extracted === 0);
       if (todo.length > batch.length) st.error = `${todo.length - batch.length} post(s) deferred to next run (extraction budget)`;
     } catch (e) { st.error = String(e.message || e).slice(0, 240); }
     status.push(st);
+  }
+
+  // Systemic model failure (no credits, bad key, outage): keep yesterday's feed and fail the run loudly.
+  const attempted = status.reduce((n, s) => n + s.posts_extracted + s.posts_failed, 0);
+  if (attempted > 0 && status.every((s) => s.posts_extracted === 0)) {
+    console.error(`Every extraction failed (${attempted} post(s)); feed NOT overwritten.`);
+    status.filter((s) => s.posts_failed).forEach((s) => console.error(` - ${s.id}: ${s.error}`));
+    return { ok: false, status };
   }
 
   if (!status.some((s) => s.ok)) {
