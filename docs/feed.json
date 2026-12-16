@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T21:48:43.193Z",
- "today": "2026-12-02",
+ "generated_at": "2026-12-16T08:05:43.412Z",
+ "today": "2026-12-16",
  "counts": {
-  "total": 0,
+  "total": 10,
   "reviewed": 0,
   "needs_check": 0
  },
@@ -36,10 +36,10 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 6,
-   "posts_extracted": 0,
-   "posts_failed": 6,
+   "posts_extracted": 6,
+   "posts_failed": 0,
    "entries": 0,
-   "error": "extraction: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credi"
+   "error": null
   },
   {
    "id": "iconnect",
@@ -47,44 +47,333 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 10,
-   "posts_extracted": 0,
-   "posts_failed": 10,
-   "entries": 0,
-   "error": "extraction: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credi"
-  },
-  {
-   "id": "lawctopus-cfp",
-   "name": "Lawctopus Call for Papers",
-   "tier": "aggregator",
-   "ok": false,
-   "posts_seen": 0,
-   "posts_extracted": 0,
+   "posts_extracted": 10,
    "posts_failed": 0,
-   "entries": 0,
-   "error": "blocked by robots.txt: https://www.lawctopus.com/category/call-for-papers/"
+   "entries": 7,
+   "error": null
   },
   {
    "id": "afronomicslaw-cfp",
-   "name": "AfronomicsLaw Calls",
+   "name": "AfronomicsLaw",
    "tier": "aggregator",
-   "ok": false,
-   "posts_seen": 0,
-   "posts_extracted": 0,
+   "ok": true,
+   "posts_seen": 4,
+   "posts_extracted": 4,
    "posts_failed": 0,
-   "entries": 0,
-   "error": "HTTP 404 for https://www.afronomicslaw.org/category/news-and-events/call-papers"
+   "entries": 2,
+   "error": null
   },
   {
    "id": "aula",
    "name": "The Aula Fellowship",
    "tier": "primary",
    "ok": true,
-   "posts_seen": 8,
-   "posts_extracted": 0,
-   "posts_failed": 8,
-   "entries": 0,
-   "error": "extraction: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credi"
+   "posts_seen": 7,
+   "posts_extracted": 7,
+   "posts_failed": 0,
+   "entries": 1,
+   "error": null
   }
  ],
- "items": []
+ "items": [
+  {
+   "id": "100aa7c524c19706",
+   "title": "International Journal of Law, Culture and Society call for submissions",
+   "category": "Call for Papers",
+   "organiser": "National Law School of India University and National Forensic Sciences University",
+   "deadline": "2026-12-30",
+   "deadline_type": "submission",
+   "evidence": "accepting submissions for its next volume, on a rolling basis, until 30 December 2026.",
+   "official_url": "https://www.ijlcs.in/call-for-papers",
+   "summary": "Rolling submissions accepted for the journal's next volume on law, culture and society until the stated date.",
+   "tags": [
+    "law and society",
+    "journal",
+    "rolling submissions",
+    "India"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "95aeb4dccd2e59f6",
+   "title": "Cambridge International Law Journal 16th annual conference: Between Sovereignty and Solidarity",
+   "category": "Call for Papers",
+   "organiser": "Cambridge International Law Journal",
+   "deadline": "2026-12-31",
+   "deadline_type": "abstract",
+   "evidence": "Abstracts are due on 31 December 2026.",
+   "official_url": null,
+   "summary": "Abstracts invited for the 16th annual conference on pursuing humanity's common interests through international law, 22–23 April 2027, including accountability of public authority beyond the State.",
+   "tags": [
+    "international law",
+    "common interests",
+    "public authority",
+    "accountability",
+    "conference"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "75fb010034b20151",
+   "title": "Call for Book Chapter Abstracts: African International Legal History: Interdisciplinary Perspectives",
+   "category": "Call for Papers",
+   "organiser": "Afronomicslaw (editor: Dr Eghosa O. Ekhator, University of Derby)",
+   "deadline": "2027-01-10",
+   "deadline_type": "abstract",
+   "evidence": "A 500-word abstract should be submitted to e.ekhator@derby.ac.uk by 10th January 2027.",
+   "official_url": "https://www.afronomicslaw.org/category/news-and-events/call-book-chapter-abstracts-african-international-legal-history",
+   "summary": "Edited book seeking interdisciplinary chapters on African international legal history. 500-word abstracts due by 10 January 2027; full chapters up to 6,000 words may accompany them. Expected publication 2027.",
+   "tags": [
+    "African legal history",
+    "international legal history",
+    "interdisciplinary",
+    "TWAIL",
+    "edited book"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "afronomicslaw-cfp",
+   "source_name": "AfronomicsLaw",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.afronomicslaw.org/category/news-and-events/call-book-chapter-abstracts-african-international-legal-history",
+   "published": "2026-11-30T03:34:40.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "adb1c9f7cf2b7652",
+   "title": "AFRIPAL 2027 call for papers",
+   "category": "Call for Papers",
+   "organiser": "Botswana Institute for Development Policy Analysis and Africa Regional Convening on Parliament and Legislation",
+   "deadline": "2027-01-22",
+   "deadline_type": "submission",
+   "evidence": "Submissions are due on 22 January 2027.",
+   "official_url": "https://bidpa.bw/afripal-botswana-2027-call-for-papers-now-open/",
+   "summary": "Call for papers for AFRIPAL 2027 in Gaborone, 22–23 July 2027, on African legislatures, oversight and law-making.",
+   "tags": [
+    "African legislatures",
+    "parliamentary oversight",
+    "law-making",
+    "Botswana",
+    "conference"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "83f0e23bdb69c507",
+   "title": "Global Network symposium on proposed UN Declaration on the Human Rights of People of African Descent",
+   "category": "Call for Papers",
+   "organiser": "Global Network for the Study of Africans and People of African Descent",
+   "deadline": "2027-01-24",
+   "deadline_type": "abstract",
+   "evidence": "Abstracts of up to 600 words are due on 24 January 2027",
+   "official_url": "https://esil-sedi.eu/cfp-gsap-wgepad/",
+   "summary": "Paper proposals invited for a Paris symposium on 10–11 May 2027 on the proposed UN Declaration on the Human Rights of People of African Descent.",
+   "tags": [
+    "human rights",
+    "non-discrimination",
+    "reparatory justice",
+    "UN declaration",
+    "symposium"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "35a64ecc6fc53bb7",
+   "title": "Conference on Advancing Africa's Industrialisation: Building Regional Value Chains for a Green and Resilient Future (AfCFTA Conference 2027)",
+   "category": "Call for Papers",
+   "organiser": "Nelson Mandela School of Public Governance, University of Cape Town",
+   "deadline": "2027-01-31",
+   "deadline_type": "submission",
+   "evidence": "Full Paper Submission Deadline: 31 January 2027",
+   "official_url": "https://lnkd.in/dWrAcmbi",
+   "summary": "Call for papers, policy briefs, case studies and panel proposals on AfCFTA, regional value chains, green industrialisation and related themes for a conference at UCT, 14-16 April 2027.",
+   "tags": [
+    "AfCFTA",
+    "industrialisation",
+    "regional value chains",
+    "green industrialisation",
+    "trade policy"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "afronomicslaw-cfp",
+   "source_name": "AfronomicsLaw",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.afronomicslaw.org/category/news-and-events/call-papers-conference-advancing-africas-industrialisation-building",
+   "published": "2026-10-27T03:37:52.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "99e2bcfce0810629",
+   "title": "2027 Constitutional Law Conference, Gilbert + Tobin Centre of Public Law, UNSW",
+   "category": "Upcoming Conferences",
+   "organiser": "Gilbert + Tobin Centre of Public Law, University of New South Wales",
+   "deadline": "2027-02-05",
+   "deadline_type": "event_date",
+   "evidence": "to be held in hybrid format on 5 February 2027",
+   "official_url": null,
+   "summary": "Hybrid constitutional law conference on 5 February 2027, supported by the Australian Association of Constitutional Law and Federation Press. Registration is open.",
+   "tags": [
+    "constitutional law",
+    "Australia",
+    "conference",
+    "registration",
+    "public law"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "7c6795230c95b270",
+   "title": "ICON•S Constitution-Making Interest Group Call for Papers, 2027 Annual Conference, Taipei",
+   "category": "Call for Papers",
+   "organiser": "ICON•S Constitution-Making Interest Group",
+   "deadline": "2027-02-10",
+   "deadline_type": "submission",
+   "evidence": "10 February 2027 – Interest Group deadline. Complete the Interest Group form by this date.",
+   "official_url": "https://www.icon-society.org/constitutionmaking/",
+   "summary": "Interest Group invites abstracts (150-250 words) and paper titles on constitution-making for panels at the ICON•S Annual Conference, Academia Sinica, Taipei, 30 June-2 July 2027. Also seeks discussants.",
+   "tags": [
+    "constitution-making",
+    "comparative constitutional law",
+    "ICON•S",
+    "call for papers",
+    "Taipei"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/call-for-papers-icons-constitution-making-interest-group-at-the-2027-annual-conference-taipei/",
+   "published": "2026-12-08T07:00:00.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "bc101e1104e01a85",
+   "title": "ICON•S 2027 Annual Conference call for submissions",
+   "category": "Call for Papers",
+   "organiser": "International Society of Public Law (ICON•S)",
+   "deadline": "2027-02-15",
+   "deadline_type": "submission",
+   "evidence": "Submissions close on 15 February 2027.",
+   "official_url": "https://www.icon-society.org/call-for-submissions/",
+   "summary": "Submissions invited for the 2027 ICON•S Annual Conference at Academia Sinica, Taipei, 30 June–2 July 2027, on global public law trajectories.",
+   "tags": [
+    "public law",
+    "comparative constitutional law",
+    "ICON-S",
+    "Taipei",
+    "conference"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "iconnect",
+   "source_name": "IACL-AIDC / ICON-S Blog",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
+   "published": "2026-12-14T14:28:49.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "be69ab2f3cc08f47",
+   "title": "Ombudsperson's Purview on Public AI: Survey and Collaboration Request",
+   "category": "Research Collaboration",
+   "organiser": "The Aula Fellowship",
+   "deadline": null,
+   "deadline_type": "none",
+   "evidence": null,
+   "official_url": "https://theaulafellowship.org/gtc-ombudspersons-purview-on-ai/",
+   "summary": "The Aula Fellowship, under the Global Trust Challenge, invites Ombudspersons and Citizen Protectors to a short survey and to consultations on adapting its Ombudsperson Model Policy to local jurisdictions.",
+   "tags": [
+    "AI governance",
+    "ombudsperson",
+    "public administration",
+    "digital rights",
+    "policy consultation"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "aula",
+   "source_name": "The Aula Fellowship",
+   "source_tier": "primary",
+   "source_post_url": "https://theaulafellowship.org/global-trust-challenge-submission-ombudspersons-purview-on-public-ai/",
+   "published": "2026-10-01T01:57:37.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  }
+ ]
 }
