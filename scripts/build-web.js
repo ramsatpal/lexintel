@@ -1,13 +1,15 @@
-// Builds www/ from src/index.src.html: bundles Tailwind + Inter locally so the app works offline.
+// Builds www/ from src/index.src.html: bundles Tailwind + brand fonts locally so the app works offline.
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 const root = path.join(__dirname, "..");
 const www = path.join(root, "www");
 fs.mkdirSync(path.join(www, "fonts"), { recursive: true });
-for (const w of [400, 500, 600, 700]) {
-  fs.copyFileSync(
-    path.join(root, `node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2`),
-    path.join(www, `fonts/inter-${w}.woff2`)
-  );
+const fonts = [
+  ...[400, 500, 600, 700].map((w) => [`inter/files/inter-latin-${w}-normal.woff2`, `inter-${w}.woff2`]),
+  ["merriweather/files/merriweather-latin-700-normal.woff2", "merriweather-700.woff2"],
+  ["jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2", "jetbrains-mono-400.woff2"],
+];
+for (const [from, to] of fonts) {
+  fs.copyFileSync(path.join(root, "node_modules/@fontsource", from), path.join(www, "fonts", to));
 }
 cp.execSync(`npx tailwindcss -c tailwind.config.js -i src/input.css -o www/app.css --minify`, { cwd: root, stdio: "inherit" });
 let html = fs.readFileSync(path.join(root, "src/index.src.html"), "utf8");

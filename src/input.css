@@ -1,5 +1,38 @@
 @tailwind base; @tailwind components; @tailwind utilities;
+
+/* LexIntel official colour tokens (British Racing Green). The single source of truth:
+   tailwind.config.js maps class names (bg-primary, text-ink, ...) to these variables. */
+:root {
+  --lx-primary: 18 53 43;        /* #12352B British Racing Green */
+  --lx-primary-hover: 13 41 33;  /* #0D2921 Deep Forest Green */
+  --lx-secondary: 71 105 91;     /* #47695B Sage Teal */
+  --lx-accent: 196 166 106;      /* #C4A66A Antique Gold: decoration only, too light for text */
+  --lx-canvas: 243 242 234;      /* #F3F2EA Soft Ivory */
+  --lx-surface: 255 255 255;     /* #FFFFFF Pure White */
+  --lx-surface-alt: 232 237 231; /* #E8EDE7 Pale Sage */
+  --lx-line: 215 222 214;        /* #D7DED6 Muted Stone */
+  --lx-ink: 27 40 34;            /* #1B2822 Deep Charcoal Green */
+  --lx-muted: 104 118 109;       /* #68766D Slate Green: on white only (4.25:1 on ivory fails AA) */
+  --lx-disabled: 163 173 165;    /* #A3ADA5 Muted Grey: disabled states only */
+  --lx-inverse: 255 255 255;     /* #FFFFFF */
+  --lx-success: 35 122 80;       /* #237A50 */
+  --lx-warning: 183 121 31;      /* #B7791F: fills/borders; 3.6:1 is too low for text */
+  --lx-warning-ink: 138 90 20;   /* #8A5A14 darker warning for text (5.3:1 on warning tint) */
+  --lx-error: 184 64 64;         /* #B84040 */
+  --lx-info: 53 106 145;         /* #356A91 */
+}
+
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}
+@font-face{font-family:'Merriweather';font-weight:700;font-display:swap;src:url(fonts/merriweather-700.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-400.woff2) format('woff2')}
+
+@layer base {
+  html { color-scheme: light; accent-color: rgb(var(--lx-primary)); }
+  ::selection { background: rgb(var(--lx-secondary) / 0.25); }
+  /* One clear focus indicator for every interactive element (keyboard users). */
+  :focus-visible { outline: 2px solid rgb(var(--lx-secondary)); outline-offset: 2px; border-radius: 6px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+}

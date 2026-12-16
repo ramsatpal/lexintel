@@ -22,6 +22,11 @@ allprojects {
         google()
         mavenCentral()
     }
+    // OneDrive locks and offloads files in build folders, which breaks Gradle. When the project
+    // lives in OneDrive, build into %LOCALAPPDATA%\lexintel-build instead.
+    if (rootDir.absolutePath.contains("OneDrive") && System.getenv("LOCALAPPDATA")) {
+        layout.buildDirectory = new File(System.getenv("LOCALAPPDATA"), "lexintel-build/${project.name}")
+    }
 }
 
 task clean(type: Delete) {
