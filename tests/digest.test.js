@@ -76,3 +76,10 @@ test("digest: resumes paused turns, keeps only verified links, drops narration, 
   saved = JSON.parse(fs.readFileSync(out, "utf8"));
   assert.strictEqual(saved.editions.length, 6);
 });
+
+test("system prompt reserves half the search budget for Part 2, done first", () => {
+  const { systemPrompt } = require("../pipeline/digest");
+  const p = systemPrompt("BRIEF", { date: "2026-12-17", edition: "Evening", previous: null, maxSearches: 20 });
+  assert.match(p, /you have 20 web searches/);
+  assert.match(p, /Part 2 academic research FIRST, using about 10 searches/);
+});
