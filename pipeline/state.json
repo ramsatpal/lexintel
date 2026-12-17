@@ -393,6 +393,57 @@
    "hash": "245586fef0403721",
    "entries": [],
    "extracted_at": "2026-12-16T11:50:06.830Z"
+  },
+  "https://opiniojuris.org/2026/12/16/engineering-torture-israels-blockade-of-reconstruction-and-extreme-weather/": {
+   "hash": "baf9c5b42808364e",
+   "entries": [],
+   "extracted_at": "2026-12-17T06:16:46.000Z"
+  },
+  "https://opiniojuris.org/2026/12/16/symposium-on-propaganda-for-war-caging-minds-militarised-indoctrination-as-a-legal-wrong/": {
+   "hash": "17e9632128aab013",
+   "entries": [],
+   "extracted_at": "2026-12-17T06:16:46.083Z"
+  },
+  "https://opiniojuris.org/2026/12/16/symposium-on-propaganda-for-war-a-view-from-ukraine-how-propaganda-turns-children-into-soldiers/": {
+   "hash": "59fafe3c2c200bd9",
+   "entries": [],
+   "extracted_at": "2026-12-17T06:16:46.087Z"
+  },
+  "https://www.iconnectblog.com/persuasion-is-not-interference-koreas-constitutional-court-and-foreigners-political-speech/": {
+   "hash": "06c36b010ce28731",
+   "entries": [],
+   "extracted_at": "2026-12-17T06:16:47.858Z"
+  },
+  "https://www.afronomicslaw.org/category/news-and-events/call-papers-who-governs-trade-power-participation-and-accountability": {
+   "hash": "15b0100893ce8f56",
+   "entries": [
+    {
+     "id": "f010e6cb01257ef0",
+     "title": "Who Governs Trade? Power, Participation and Accountability in Multilevel Trade Governance",
+     "category": "Call for Papers",
+     "organiser": "TRADEPOL Research Network on Trade Politics in North America and Europe, Queen's University Belfast",
+     "deadline": "2027-01-31",
+     "deadline_type": "submission",
+     "evidence": "Paper proposals (500 words maximum) should be sent to Dr Viviane Gravey, QUB (v.gravey@qub.ac.uk) by 31 January 2027.",
+     "official_url": "https://carleton.ca/tradepol/wp-content/uploads/sites/262/2026/12/TRADEPOL-CfP-Research-Workshop-Belfast-2027.pdf",
+     "summary": "Research workshop on the politics of trade governance in North America and Europe, covering power, participation and accountability. Paper proposals up to 500 words; workshop held May 4, 2027; papers considered for a special issue or edited volume.",
+     "tags": [
+      "trade governance",
+      "accountability",
+      "participation",
+      "power",
+      "European Union"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "afronomicslaw-cfp",
+     "source_name": "AfronomicsLaw",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.afronomicslaw.org/category/news-and-events/call-papers-who-governs-trade-power-participation-and-accountability",
+     "published": "2026-12-16T16:54:51.000Z"
+    }
+   ],
+   "extracted_at": "2026-12-17T06:16:54.552Z"
   }
  }
 }

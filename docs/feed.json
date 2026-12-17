@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T11:50:10.838Z",
- "today": "2026-12-16",
+ "generated_at": "2026-12-17T06:16:55.106Z",
+ "today": "2026-12-17",
  "counts": {
-  "total": 10,
+  "total": 11,
   "reviewed": 0,
   "needs_check": 0
  },
@@ -36,7 +36,7 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 6,
-   "posts_extracted": 1,
+   "posts_extracted": 3,
    "posts_failed": 0,
    "entries": 0,
    "error": null
@@ -47,7 +47,7 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 10,
-   "posts_extracted": 0,
+   "posts_extracted": 1,
    "posts_failed": 0,
    "entries": 7,
    "error": null
@@ -57,10 +57,10 @@
    "name": "AfronomicsLaw",
    "tier": "aggregator",
    "ok": true,
-   "posts_seen": 4,
-   "posts_extracted": 0,
+   "posts_seen": 5,
+   "posts_extracted": 1,
    "posts_failed": 0,
-   "entries": 2,
+   "entries": 3,
    "error": null
   },
   {
@@ -251,6 +251,36 @@
    "published": "2026-10-27T03:37:52.000Z",
    "also_listed_at": [],
    "first_seen": "2026-12-16T08:05:43.412Z",
+   "review": {
+    "status": "pending"
+   }
+  },
+  {
+   "id": "f010e6cb01257ef0",
+   "title": "Who Governs Trade? Power, Participation and Accountability in Multilevel Trade Governance",
+   "category": "Call for Papers",
+   "organiser": "TRADEPOL Research Network on Trade Politics in North America and Europe, Queen's University Belfast",
+   "deadline": "2027-01-31",
+   "deadline_type": "submission",
+   "evidence": "Paper proposals (500 words maximum) should be sent to Dr Viviane Gravey, QUB (v.gravey@qub.ac.uk) by 31 January 2027.",
+   "official_url": "https://carleton.ca/tradepol/wp-content/uploads/sites/262/2026/12/TRADEPOL-CfP-Research-Workshop-Belfast-2027.pdf",
+   "summary": "Research workshop on the politics of trade governance in North America and Europe, covering power, participation and accountability. Paper proposals up to 500 words; workshop held May 4, 2027; papers considered for a special issue or edited volume.",
+   "tags": [
+    "trade governance",
+    "accountability",
+    "participation",
+    "power",
+    "European Union"
+   ],
+   "needs_check": false,
+   "flags": [],
+   "source_id": "afronomicslaw-cfp",
+   "source_name": "AfronomicsLaw",
+   "source_tier": "aggregator",
+   "source_post_url": "https://www.afronomicslaw.org/category/news-and-events/call-papers-who-governs-trade-power-participation-and-accountability",
+   "published": "2026-12-16T16:54:51.000Z",
+   "also_listed_at": [],
+   "first_seen": "2026-12-17T06:16:55.106Z",
    "review": {
     "status": "pending"
    }
