@@ -30,7 +30,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DIGEST_MAX_SEARCHES: "20"
-          DIGEST_MAX_FETCHES: "12"
+          DIGEST_MAX_FETCHES: "6"
         run: node pipeline/digest.js
       - name: Commit updates
         if: ${{ !cancelled() }}

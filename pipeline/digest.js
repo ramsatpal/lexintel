@@ -40,7 +40,7 @@ OPERATING RULES (these override nothing above; they tell you how this edition is
 ${previous ? `
 PREVIOUS EDITION (${previous.edition}, ${previous.date_ist}) for continuity only: use it to decide what is NEW, UPDATED or unchanged, and for the Ongoing Story Tracker. Do not copy it.
 <previous_edition>
-${previous.markdown.slice(0, 40000)}
+${previous.markdown.length > 12000 ? "[earlier sections omitted]\n" + previous.markdown.slice(-12000) : previous.markdown}
 </previous_edition>` : "\nThere is no previous edition; treat every item as new."}`;
 }
 
@@ -86,15 +86,18 @@ function verifyLinks(md, allowed) {
 async function callModel(client, params, log = console.log) {
   const messages = [{ role: "user", content: params.user }];
   const contents = [];
-  const usage = { input_tokens: 0, output_tokens: 0, web_search_requests: 0, web_fetch_requests: 0 };
+  const usage = { input_tokens: 0, uncached_input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0, web_search_requests: 0, web_fetch_requests: 0 };
   let container, msg;
   for (let turn = 0; turn < 8; turn++) {
-    const req = { model: params.model, max_tokens: params.max_tokens, system: params.system, tools: params.tools, messages, output_config: { effort: params.effort } };
+    const req = { model: params.model, max_tokens: params.max_tokens, system: params.system, tools: params.tools, messages, output_config: { effort: params.effort }, cache_control: { type: "ephemeral" } };
     if (container) req.container = container;
     msg = await client.messages.stream(req).finalMessage();
     contents.push(msg.content);
     const u = msg.usage || {};
     usage.input_tokens += (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+    usage.uncached_input_tokens += u.input_tokens || 0;
+    usage.cache_read_input_tokens += u.cache_read_input_tokens || 0;
+    usage.cache_creation_input_tokens += u.cache_creation_input_tokens || 0;
     usage.output_tokens += u.output_tokens || 0;
     usage.web_search_requests += u.server_tool_use?.web_search_requests || 0;
     usage.web_fetch_requests += u.server_tool_use?.web_fetch_requests || 0;
@@ -114,9 +117,9 @@ async function generateDigest(opts = {}) {
     client, now = new Date(), outPath = path.join(ROOT, "docs", "digest.json"),
     briefPath = path.join(__dirname, "digest-brief.md"), log = console.log,
     model = process.env.DIGEST_MODEL || "claude-haiku-5-5",
-    effort = process.env.DIGEST_EFFORT || "high",
+    effort = process.env.DIGEST_EFFORT || "medium",
     maxSearches = Number(process.env.DIGEST_MAX_SEARCHES || 20),
-    maxFetches = Number(process.env.DIGEST_MAX_FETCHES || 12),
+    maxFetches = Number(process.env.DIGEST_MAX_FETCHES || 6),
   } = opts;
   const ist = istNow(now);
   const edition = process.env.DIGEST_EDITION || opts.edition || ist.edition;
@@ -153,9 +156,10 @@ async function generateDigest(opts = {}) {
   const editions = [ed, ...prior.editions.filter((e) => e.id !== ed.id)].slice(0, KEEP_EDITIONS);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify({ schema: 1, generated_at: ed.generated_at, editions }, null, 1));
-  const cost = r.usage.web_search_requests * 0.01;
+  const u = r.usage, hi = 0.5 / 1e6; // Haiku 5.5 input rate above 100K-token prompts (upper bound)
+  const cost = u.web_search_requests * 0.01 + u.uncached_input_tokens * hi + u.cache_read_input_tokens * hi * 0.1 + u.cache_creation_input_tokens * hi * 1.25 + u.output_tokens * hi * 5;
   log(`digest.json: ${ed.id}, ${markdown.length} chars, links ${v.verified} verified / ${v.unverified} not verified (${allowed.size} source URLs seen)`);
-  log(`usage: ${r.usage.input_tokens} input + ${r.usage.output_tokens} output tokens, ${r.usage.web_search_requests} searches (~$${cost.toFixed(2)} search fees), ${r.usage.web_fetch_requests} fetches`);
+  log(`usage: ${r.usage.input_tokens} input + ${r.usage.output_tokens} output tokens, (cache read ${u.cache_read_input_tokens}, cache write ${u.cache_creation_input_tokens}), ${u.web_search_requests} searches, ${u.web_fetch_requests} fetches; cost at most ~${cost.toFixed(2)}`);
   return ed;
 }
 

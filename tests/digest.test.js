@@ -83,3 +83,16 @@ test("system prompt reserves half the search budget for Part 2, done first", () 
   assert.match(p, /you have 20 web searches/);
   assert.match(p, /Part 2 academic research FIRST, using about 10 searches/);
 });
+
+test("cost controls: prompt caching on every request, medium effort, 6 fetches, trimmed previous edition", () => {
+  const { systemPrompt } = require("../pipeline/digest");
+  const src = require("fs").readFileSync(require("path").join(__dirname, "..", "pipeline", "digest.js"), "utf8");
+  assert.match(src, /cache_control: \{ type: "ephemeral" \}/);
+  assert.match(src, /DIGEST_EFFORT \|\| "medium"/);
+  assert.match(src, /DIGEST_MAX_FETCHES \|\| 6/);
+  const long = "HEAD-SECTION " + "x".repeat(30000) + " TRACKER-AT-END";
+  const p = systemPrompt("B", { date: "2026-12-17", edition: "Morning", previous: { edition: "Evening", date_ist: "2026-12-16", markdown: long } });
+  assert.ok(p.includes("TRACKER-AT-END"), "keeps the end (tracker, deadlines)");
+  assert.ok(!p.includes("HEAD-SECTION"), "drops the start");
+  assert.ok(p.length < 16000);
+});
