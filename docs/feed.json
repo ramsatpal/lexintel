@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T06:16:55.106Z",
+ "generated_at": "2026-12-17T07:21:40.120Z",
  "today": "2026-12-17",
  "counts": {
   "total": 11,
@@ -9,34 +9,12 @@
  },
  "sources": [
   {
-   "id": "ohchr-cfi",
-   "name": "OHCHR Calls for Input",
-   "tier": "primary",
-   "ok": false,
-   "posts_seen": 0,
-   "posts_extracted": 0,
-   "posts_failed": 0,
-   "entries": 0,
-   "error": "HTTP 403 for https://www.ohchr.org/en/calls-for-input"
-  },
-  {
-   "id": "ejil-announcements",
-   "name": "EJIL:Talk! Announcements",
-   "tier": "aggregator",
-   "ok": false,
-   "posts_seen": 0,
-   "posts_extracted": 0,
-   "posts_failed": 0,
-   "entries": 0,
-   "error": "HTTP 403 for https://www.ejiltalk.org/category/announcements-and-events/"
-  },
-  {
    "id": "opiniojuris-cfp",
    "name": "Opinio Juris Calls for Papers",
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 6,
-   "posts_extracted": 3,
+   "posts_extracted": 0,
    "posts_failed": 0,
    "entries": 0,
    "error": null
@@ -47,7 +25,7 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 10,
-   "posts_extracted": 1,
+   "posts_extracted": 0,
    "posts_failed": 0,
    "entries": 7,
    "error": null
@@ -58,7 +36,7 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 5,
-   "posts_extracted": 1,
+   "posts_extracted": 0,
    "posts_failed": 0,
    "entries": 3,
    "error": null
