@@ -1,7 +1,8 @@
-name: Update LEXINTEL feed
+name: Update LEXINTEL feed and digest
 on:
   schedule:
-    - cron: "30 0 * * *"   # 06:00 IST daily
+    - cron: "30 23 * * *"   # 05:00 IST (Morning edition)
+    - cron: "30 11 * * *"   # 17:00 IST (Evening edition)
   workflow_dispatch: {}
 concurrency: { group: update-feed, cancel-in-progress: false }
 permissions:
@@ -9,22 +10,35 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run test:pipeline
-      - name: Run ingestion
+      - name: Update opportunity feed
+        id: feed
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_EXTRACTIONS_PER_RUN: "60"
         run: node pipeline/run.js
-      - name: Commit updated feed
+      - name: Write daily research digest
+        id: digest
+        # runs even if the feed step failed, but not if the tests failed
+        if: ${{ !cancelled() && steps.feed.conclusion != 'skipped' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DIGEST_MAX_SEARCHES: "20"
+          DIGEST_MAX_FETCHES: "12"
+        run: node pipeline/digest.js
+      - name: Commit updates
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "lexintel-bot"
           git config user.email "lexintel-bot@users.noreply.github.com"
-          git add docs/feed.json pipeline/state.json
-          git diff --cached --quiet || git commit -m "chore: update feed $(date -u +%F)"
+          git add docs/feed.json docs/digest.json pipeline/state.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore: update feed and digest $(TZ=Asia/Kolkata date '+%F %H:%M') IST"
+          git pull --rebase origin main
           git push

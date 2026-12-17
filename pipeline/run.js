@@ -9,6 +9,8 @@ const ROOT = path.join(__dirname, "..");
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return d; } };
 const daysBetween = (a, b) => Math.floor((new Date(a) - new Date(b)) / 864e5);
 const ymd = (d) => d.toISOString().slice(0, 10);
+// "Today" is the Indian calendar date: the 05:00 IST run happens at 23:30 UTC the previous day.
+const istToday = () => ymd(new Date(Date.now() + 5.5 * 3600e3));
 
 async function pool(items, n, fn) {
   const res = []; let i = 0;
@@ -34,7 +36,7 @@ async function run(opts) {
   const {
     sourcesPath = path.join(__dirname, "sources.json"), statePath = path.join(__dirname, "state.json"),
     reviewsPath = path.join(__dirname, "reviews.json"), outPath = path.join(ROOT, "docs", "feed.json"),
-    llm, today = ymd(new Date()), fetchOpts = {}, maxExtractions = Number(process.env.MAX_EXTRACTIONS_PER_RUN || 60),
+    llm, today = istToday(), fetchOpts = {}, maxExtractions = Number(process.env.MAX_EXTRACTIONS_PER_RUN || 60),
     maxPostAgeDays = 150, undatedKeepDays = 45
   } = opts;
 

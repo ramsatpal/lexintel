@@ -7,10 +7,11 @@
     "sync": "npm run build:web && npx cap sync android",
     "open": "npx cap open android",
     "apk": "npm run sync && cd android && ./gradlew assembleDebug",
-    "test": "npm run build:web && node --test tests/pipeline.test.js tests/app.test.js",
+    "test": "npm run build:web && node --test tests/pipeline.test.js tests/digest.test.js tests/app.test.js",
     "ingest": "node pipeline/run.js",
     "review": "node pipeline/review.js",
-    "test:pipeline": "node --test tests/pipeline.test.js",
+    "digest": "node pipeline/digest.js",
+    "test:pipeline": "node --test tests/pipeline.test.js tests/digest.test.js",
     "bundle": "npm run sync && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {

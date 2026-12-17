@@ -23,8 +23,9 @@
     </div>
     <nav class="mt-4 flex flex-wrap gap-1" aria-label="Views">
       <button type="button" data-view="discover" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Discover</button>
+      <button type="button" data-view="digest" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Digest</button>
       <button type="button" data-view="pipeline" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">My Pipeline <span id="pipeline-count" class="ml-1 px-1.5 rounded-full bg-accent text-primary">0</span></button>
-      <button type="button" data-view="settings" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Sources &amp; Interests</button>
+      <button type="button" data-view="settings" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Sources</button>
     </nav>
   </div>
 </header>
@@ -51,6 +52,13 @@
       <p id="showing" class="text-xs text-secondary"></p>
     </div>
     <div id="feed" class="space-y-4"></div>
+  </section>
+
+  <!-- DIGEST -->
+  <section id="view-digest" class="hidden">
+    <div id="digest-head" class="mb-4"></div>
+    <article id="digest-body" class="digest rounded-xl border border-line bg-surface p-5 text-sm leading-relaxed text-ink"></article>
+    <p class="mt-3 text-[11px] text-secondary">Written by AI (Claude) from live web search, twice a day at 05:00 and 17:00 IST. Links that did not come from the search results are marked “link not verified”. Check the linked source before relying on any fact, deadline or indexing claim.</p>
   </section>
 
   <!-- PIPELINE -->
@@ -80,7 +88,7 @@
 <script>
 (function () {
   "use strict";
-  var LS_FEED = "lexintel_feed_cache_v1", LS_USER = "lexintel_user_v1";
+  var LS_FEED = "lexintel_feed_cache_v1", LS_USER = "lexintel_user_v1", LS_DIGEST = "lexintel_digest_cache_v1";
   var CATS = ["All","Call for Papers","Call for Proposal","Upcoming Conferences","UN & Regulatory Inputs","Judgments & Legislation","Grants & Fellowships","Research Collaboration","Investigative Brief"];
   var STAGES = ["Saved","Drafting","Submitted"];
   var STAGE_ON = { Saved: "bg-secondary text-inverse border-secondary", Drafting: "bg-primary text-inverse border-primary", Submitted: "bg-success text-inverse border-success" };
@@ -129,6 +137,115 @@
       meta.error = e.name === "AbortError" ? "timed out" : String(e.message || e);
       meta.mode = feed ? "offline" : "error";
     } finally { clearTimeout(t); }
+  }
+
+  // ---------- daily digest ----------
+  var digest = null, dmeta = { mode: "none", error: null }, dsel = null;
+  function digestUrl() { var u = window.LEXINTEL_FEED_URL || ""; return /feed\.json(\?.*)?$/.test(u) ? u.replace(/feed\.json(\?.*)?$/, "digest.json") : ""; }
+  function validDigest(d) { return d && typeof d === "object" && Array.isArray(d.editions) && d.editions.every(function (e) { return e && typeof e.markdown === "string" && e.id; }); }
+  async function loadDigest() {
+    var cached = load(LS_DIGEST, null);
+    if (!digest && cached && validDigest(cached.digest)) { digest = cached.digest; dmeta = { mode: "cache", error: null }; }
+    var url = digestUrl();
+    if (!url || /YOUR-GITHUB|__FEED_URL__/.test(url)) { dmeta = { mode: digest ? "offline" : "unconfigured", error: "Digest address not configured." }; return; }
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
+    try {
+      var r = await fetch(url + "?t=" + Date.now(), { signal: ctl.signal, cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 404 ? "No digest published yet" : "HTTP " + r.status);
+      var d = await r.json();
+      if (!validDigest(d)) throw new Error("unexpected digest format");
+      digest = d; dmeta = { mode: "live", error: null };
+      save(LS_DIGEST, { fetchedAt: new Date().toISOString(), digest: d });
+    } catch (e) {
+      dmeta = { mode: digest ? "offline" : "error", error: e.name === "AbortError" ? "timed out" : String(e.message || e) };
+    } finally { clearTimeout(t); }
+  }
+
+  // Minimal, safe Markdown: everything is escaped first; only http(s) links become anchors.
+  var LABEL_TONE = [[/deadline today|within 7 days|deadline soon/i, "warning"], [/not independently verified|verification required|not verified/i, "warning"], [/high priority/i, "success"], [/verified/i, "success"], [/new today|updated|not previously reported/i, "info"]];
+  function labelChip(t) {
+    var tone = "neutral";
+    for (var i = 0; i < LABEL_TONE.length; i++) if (LABEL_TONE[i][0].test(t)) { tone = LABEL_TONE[i][1]; break; }
+    return '<span class="' + CHIP + TONE[tone] + ' align-middle">' + esc(t) + "</span>";
+  }
+  function mdInline(src) {
+    var slots = [];
+    var hold = function (html) { slots.push(html); return "\u0000" + (slots.length - 1) + "\u0000"; };
+    var s = String(src).replace(/\u0000/g, "");
+    s = s.replace(/`([^`\n]+)`/g, function (m, t) { return hold(labelChip(t)); });
+    s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
+      var u = safeUrl(url);
+      return u ? hold('<a class="font-semibold text-primary underline underline-offset-2 break-words" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + mdEmph(esc(label)) + "</a>") : m;
+    });
+    s = s.replace(/https?:\/\/[^\s<>()\]]+[^\s<>()\].,;:!?'"]/g, function (m) {
+      var u = safeUrl(m); return u ? hold('<a class="text-primary underline underline-offset-2 break-all" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(m) + "</a>") : m;
+    });
+    s = mdEmph(esc(s));
+    return s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return slots[Number(i)]; });
+  }
+  function mdEmph(h) {
+    return h.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>").replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+  }
+  function mdRender(md) {
+    var lines = String(md || "").replace(/\r\n?/g, "\n").split("\n"), out = [], i = 0, para = [];
+    var flush = function () { if (para.length) { out.push('<p class="my-2">' + mdInline(para.join(" ")) + "</p>"); para = []; } };
+    var cells = function (l) { return l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }); };
+    while (i < lines.length) {
+      var l = lines[i], m;
+      if (!l.trim()) { flush(); i++; continue; }
+      if ((m = l.match(/^(#{1,4})\s+(.*)$/))) {
+        flush(); var n = m[1].length;
+        var cls = n === 1 ? "font-serif text-lg font-bold text-primary leading-snug" : n === 2 ? "mt-6 pt-4 border-t-2 border-accent font-serif text-base font-bold text-primary" : n === 3 ? "mt-5 font-serif text-[15px] font-bold text-ink" : "mt-4 text-sm font-bold text-secondary";
+        out.push("<h" + (n + 1) + ' class="' + cls + '">' + mdInline(m[2]) + "</h" + (n + 1) + ">"); i++; continue;
+      }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { flush(); out.push('<hr class="my-4 border-line">'); i++; continue; }
+      if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        flush(); var head = cells(l), rows = []; i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(cells(lines[i])); i++; }
+        out.push('<div class="my-3 overflow-x-auto"><table class="w-full border-collapse text-xs"><thead><tr>' + head.map(function (c) { return '<th class="border border-line bg-surface-alt px-2 py-1.5 text-left font-semibold text-primary">' + mdInline(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          rows.map(function (r) { return "<tr>" + r.map(function (c) { return '<td class="border border-line px-2 py-1.5 align-top">' + mdInline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
+        continue;
+      }
+      if (/^\s*>/.test(l)) {
+        flush(); var q = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+        out.push('<blockquote class="my-3 border-l-[3px] border-accent pl-3 text-secondary">' + mdInline(q.join(" ")) + "</blockquote>"); continue;
+      }
+      if (/^\s*([-*•+]|\d+[.)])\s+/.test(l)) {
+        flush(); var items = [];
+        while (i < lines.length && (m = lines[i].match(/^(\s*)([-*•+]|\d+[.)])\s+(.*)$/))) {
+          var depth = Math.min(3, Math.floor(m[1].replace(/\t/g, "    ").length / 2));
+          items.push('<li class="my-1" style="margin-left:' + (depth * 1.1) + 'rem">' + (/\d/.test(m[2]) ? '<span class="font-semibold text-secondary">' + esc(m[2]) + "</span> " : '<span class="text-accent" aria-hidden="true">◆</span> ') + mdInline(m[3]) + "</li>");
+          i++;
+          while (i < lines.length && lines[i].trim() && !/^\s*([-*•+]|\d+[.)])\s+/.test(lines[i]) && !/^(#{1,4}\s|\s*\|)/.test(lines[i]) && /^\s{2,}/.test(lines[i])) { items[items.length - 1] = items[items.length - 1].replace(/<\/li>$/, " " + mdInline(lines[i].trim()) + "</li>"); i++; }
+        }
+        out.push('<ul class="my-2 list-none pl-0">' + items.join("") + "</ul>"); continue;
+      }
+      para.push(l.trim()); i++;
+    }
+    flush();
+    return out.join("");
+  }
+  function fmtStamp(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST"; }
+  function renderDigest() {
+    var head = $("digest-head"), body = $("digest-body");
+    var eds = (digest && digest.editions) || [];
+    if (!eds.length) {
+      head.innerHTML = "";
+      body.innerHTML = '<p class="text-secondary">' + (dmeta.error ? "The daily digest could not be loaded: " + esc(dmeta.error) + ". Tap Refresh to try again." : "Loading the daily digest…") + "</p>";
+      return;
+    }
+    if (!dsel || !eds.some(function (e) { return e.id === dsel; })) dsel = eds[0].id;
+    var ed = eds.filter(function (e) { return e.id === dsel; })[0];
+    var tabs = eds.map(function (e) {
+      var on = e.id === dsel;
+      return '<button type="button" data-edition="' + esc(e.id) + '" aria-pressed="' + on + '" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ' + (on ? "bg-primary text-inverse border-primary" : "bg-surface text-ink border-line hover:bg-surface-alt") + '">' + esc(fmtDate(e.date_ist)) + " · " + esc(e.edition) + "</button>";
+    }).join("");
+    var lk = ed.links || {};
+    var note = (dmeta.mode === "offline" || dmeta.mode === "cache") && dmeta.error ? '<p class="mt-2 ' + CHIP + TONE.warning + '">Offline: showing the last saved digest</p>' : "";
+    head.innerHTML = '<div class="flex flex-wrap gap-1.5">' + tabs + "</div>" +
+      '<p class="mt-2 text-xs text-secondary">' + esc(ed.edition) + " edition · generated " + esc(fmtStamp(ed.generated_at)) + (lk.verified != null ? " · " + lk.verified + " linked sources" + (lk.unverified ? ", " + lk.unverified + " not verified" : "") : "") + "</p>" + note;
+    body.innerHTML = mdRender(ed.markdown);
   }
 
   function syncTracked() {
@@ -310,12 +427,12 @@
   function renderNav() {
     document.querySelectorAll("[data-view]").forEach(function (b) {
       var on = b.getAttribute("data-view") === ui.view;
-      b.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer " + (on ? "bg-surface text-primary" : "text-inverse/85 hover:bg-primary-hover hover:text-inverse");
+      b.className = "px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer " + (on ? "bg-surface text-primary" : "text-inverse/85 hover:bg-primary-hover hover:text-inverse");
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    ["discover", "pipeline", "settings"].forEach(function (v) { $("view-" + v).classList.toggle("hidden", v !== ui.view); });
+    ["discover", "digest", "pipeline", "settings"].forEach(function (v) { $("view-" + v).classList.toggle("hidden", v !== ui.view); });
   }
-  function renderAll() { renderStatus(); renderNav(); renderFilters(); renderDue(); renderFeed(); renderPipeline(); renderSettings(); }
+  function renderAll() { renderStatus(); renderNav(); renderFilters(); renderDue(); renderFeed(); renderDigest(); renderPipeline(); renderSettings(); }
 
   // ---------- events ----------
   function setStage(id, stage) {
@@ -333,6 +450,7 @@
     var t = e.target.closest("button"); if (!t) return;
     if (t.dataset.view) { ui.view = t.dataset.view; renderNav(); if (ui.view === "pipeline") renderPipeline(); return; }
     if (t.dataset.cat) { ui.cat = t.dataset.cat; renderFeed(); return; }
+    if (t.dataset.edition) { dsel = t.dataset.edition; renderDigest(); return; }
     if (t.dataset.stageId) { setStage(t.dataset.stageId, t.dataset.stage); return; }
     if (t.dataset.removeId) { delete user.tracked[t.dataset.removeId]; save(LS_USER, user); renderAll(); return; }
     if (t.dataset.ackId) { delete user.tracked[t.dataset.ackId].changed; save(LS_USER, user); renderPipeline(); return; }
@@ -355,7 +473,7 @@
   var busy = false;
   async function refresh() {
     if (busy) return; busy = true; var rb = $("refresh-btn"); rb.textContent = "Refreshing…"; rb.disabled = true; rb.setAttribute("aria-busy", "true");
-    try { await loadFeed(); syncTracked(); } finally { busy = false; rb.textContent = "Refresh"; rb.disabled = false; rb.removeAttribute("aria-busy"); }
+    try { await Promise.all([loadFeed().then(syncTracked), loadDigest()]); } finally { busy = false; rb.textContent = "Refresh"; rb.disabled = false; rb.removeAttribute("aria-busy"); }
     renderAll();
   }
   $("refresh-btn").addEventListener("click", refresh);
@@ -369,7 +487,7 @@
     if (SB) { SB.setStyle({ style: "DARK" }).catch(function () {}); }
   } catch (e) {}
 
-  window.__lexintel = { refresh: refresh, state: function () { return { feed: feed, meta: meta, user: user, ui: ui }; } };
+  window.__lexintel = { refresh: refresh, mdRender: mdRender, state: function () { return { feed: feed, meta: meta, user: user, ui: ui, digest: digest, dmeta: dmeta }; } };
   renderAll();
   refresh();
 })();
