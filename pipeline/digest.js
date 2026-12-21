@@ -28,7 +28,7 @@ function systemPrompt(brief, { date, edition, previous, maxSearches = 20 }) {
 
 ---
 OPERATING RULES (these override nothing above; they tell you how this edition is produced):
-- Today is ${fmtLong(date)} (India Standard Time). This is the ${edition} edition (${edition === "Morning" ? "05:00" : "17:00"} IST). "Last 24-48 hours" means relative to today.
+- Today is ${fmtLong(date)} (India Standard Time). This is the ${edition} edition. "Last 24-48 hours" means relative to today.
 - Use the web_search and web_fetch tools to research before writing. Prefer primary sources (court websites, government and regulator portals, publisher and university pages). Some sites block automated fetching (for example ohchr.org); when a fetch fails, rely on the search result for that page and say the page could not be opened.
 - Search budget: you have ${maxSearches} web searches in total, and when they run out you cannot search again. Do the Part 2 academic research FIRST, using about ${Math.ceil(maxSearches / 2)} searches (calls for papers, special issues, book chapter calls, conferences, OHCHR calls for input, EJIL:Talk! announcements, Springer Nature calls), then use the rest for Part 1. Combine related topics in one query instead of one search per focus area.
 - Every link you write must be a URL that appeared in your search or fetch results in this session. Do not construct, guess or shorten URLs. If you cannot find a source, say so instead of linking.

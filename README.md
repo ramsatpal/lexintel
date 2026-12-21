@@ -2,7 +2,7 @@
 
 Architecture (all free tier):
 
-    GitHub Actions (twice daily, 05:00 and 17:00 IST)
+    GitHub Actions (twice daily, aiming for 05:00 and 17:00 IST; queued early because GitHub starts scheduled runs hours late)
       -> pipeline/run.js: fetch sources -> Claude extracts structured entries -> validated against source text
       -> docs/feed.json  (committed)  -> GitHub Pages serves it
     Android app (Capacitor)  -> fetches feed.json on launch/refresh, caches offline, hides expired items
@@ -43,7 +43,7 @@ Approvals are git commits, so each has an identity and timestamp. Rejected items
 
 ## Limits you should know
 - Coverage = the sources in `pipeline/sources.json` only. Add/remove sources there. OHCHR and EJIL:Talk! were removed because they block all automated access (Cloudflare challenge / HTTP 403, including their RSS feeds); the daily digest covers them through web search instead.
-- Daily digest: `pipeline/digest.js` runs after the feed (05:00 and 17:00 IST), using Claude Haiku 5.5 with web search and web fetch, and writes `docs/digest.json` (last 6 editions). The brief is `pipeline/digest-brief.md`; edit it to change what the digest covers. Links that did not come from the search/fetch results are marked "link not verified". Cost controls: `DIGEST_MAX_SEARCHES` / `DIGEST_MAX_FETCHES` in the workflow.
+- Daily digest: `pipeline/digest.js` runs after the feed (morning and evening IST), using Claude Haiku 5.5 with web search and web fetch, and writes `docs/digest.json` (last 6 editions). The brief is `pipeline/digest-brief.md`; edit it to change what the digest covers. Links that did not come from the search/fetch results are marked "link not verified". Cost controls: `DIGEST_MAX_SEARCHES` / `DIGEST_MAX_FETCHES` in the workflow.
 - AI extraction can still be wrong in ways the checks can't catch (e.g. a real date attached to the wrong call). That is why review exists.
 - Cost: first run extracts up to 60 pages (`MAX_EXTRACTIONS_PER_RUN`), later runs only new/changed pages.
 - No push notifications yet; the app shows "Due soon" for items you track.

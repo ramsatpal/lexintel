@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, "..");
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return d; } };
 const daysBetween = (a, b) => Math.floor((new Date(a) - new Date(b)) / 864e5);
 const ymd = (d) => d.toISOString().slice(0, 10);
-// "Today" is the Indian calendar date: the 05:00 IST run happens at 23:30 UTC the previous day.
+// "Today" is the Indian calendar date: the morning run happens on the previous day in UTC.
 const istToday = () => ymd(new Date(Date.now() + 5.5 * 3600e3));
 
 async function pool(items, n, fn) {
