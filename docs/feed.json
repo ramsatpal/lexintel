@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T02:29:52.365Z",
- "today": "2026-12-21",
+ "generated_at": "2026-12-22T02:20:30.987Z",
+ "today": "2026-12-22",
  "counts": {
-  "total": 10,
+  "total": 4,
   "reviewed": 0,
   "needs_check": 0
  },
@@ -23,12 +23,12 @@
    "id": "iconnect",
    "name": "IACL-AIDC / ICON-S Blog",
    "tier": "aggregator",
-   "ok": true,
-   "posts_seen": 10,
+   "ok": false,
+   "posts_seen": 0,
    "posts_extracted": 0,
    "posts_failed": 0,
-   "entries": 6,
-   "error": null
+   "entries": 0,
+   "error": "no feed found (tried /feed/ and <link rel=alternate>)"
   },
   {
    "id": "afronomicslaw-cfp",
@@ -55,65 +55,6 @@
  ],
  "items": [
   {
-   "id": "100aa7c524c19706",
-   "title": "International Journal of Law, Culture and Society call for submissions",
-   "category": "Call for Papers",
-   "organiser": "National Law School of India University and National Forensic Sciences University",
-   "deadline": "2026-12-30",
-   "deadline_type": "submission",
-   "evidence": "accepting submissions for its next volume, on a rolling basis, until 30 December 2026.",
-   "official_url": "https://www.ijlcs.in/call-for-papers",
-   "summary": "Rolling submissions accepted for the journal's next volume on law, culture and society until the stated date.",
-   "tags": [
-    "law and society",
-    "journal",
-    "rolling submissions",
-    "India"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
-   "id": "95aeb4dccd2e59f6",
-   "title": "Cambridge International Law Journal 16th annual conference: Between Sovereignty and Solidarity",
-   "category": "Call for Papers",
-   "organiser": "Cambridge International Law Journal",
-   "deadline": "2026-12-31",
-   "deadline_type": "abstract",
-   "evidence": "Abstracts are due on 31 December 2026.",
-   "official_url": null,
-   "summary": "Abstracts invited for the 16th annual conference on pursuing humanity's common interests through international law, 22–23 April 2027, including accountability of public authority beyond the State.",
-   "tags": [
-    "international law",
-    "common interests",
-    "public authority",
-    "accountability",
-    "conference"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
    "id": "75fb010034b20151",
    "title": "Call for Book Chapter Abstracts: African International Legal History: Interdisciplinary Perspectives",
    "category": "Call for Papers",
@@ -139,66 +80,6 @@
    "published": "2026-11-30T03:34:40.000Z",
    "also_listed_at": [],
    "first_seen": "2026-12-16T08:05:43.412Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
-   "id": "adb1c9f7cf2b7652",
-   "title": "AFRIPAL 2027 call for papers",
-   "category": "Call for Papers",
-   "organiser": "Botswana Institute for Development Policy Analysis and Africa Regional Convening on Parliament and Legislation",
-   "deadline": "2027-01-22",
-   "deadline_type": "submission",
-   "evidence": "Submissions are due on 22 January 2027.",
-   "official_url": "https://bidpa.bw/afripal-botswana-2027-call-for-papers-now-open/",
-   "summary": "Call for papers for AFRIPAL 2027 in Gaborone, 22–23 July 2027, on African legislatures, oversight and law-making.",
-   "tags": [
-    "African legislatures",
-    "parliamentary oversight",
-    "law-making",
-    "Botswana",
-    "conference"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
-   "id": "83f0e23bdb69c507",
-   "title": "Global Network symposium on proposed UN Declaration on the Human Rights of People of African Descent",
-   "category": "Call for Papers",
-   "organiser": "Global Network for the Study of Africans and People of African Descent",
-   "deadline": "2027-01-24",
-   "deadline_type": "abstract",
-   "evidence": "Abstracts of up to 600 words are due on 24 January 2027",
-   "official_url": "https://esil-sedi.eu/cfp-gsap-wgepad/",
-   "summary": "Paper proposals invited for a Paris symposium on 10–11 May 2027 on the proposed UN Declaration on the Human Rights of People of African Descent.",
-   "tags": [
-    "human rights",
-    "non-discrimination",
-    "reparatory justice",
-    "UN declaration",
-    "symposium"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
    "review": {
     "status": "pending"
    }
@@ -259,66 +140,6 @@
    "published": "2026-12-16T16:54:51.000Z",
    "also_listed_at": [],
    "first_seen": "2026-12-17T06:16:55.106Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
-   "id": "99e2bcfce0810629",
-   "title": "2027 Constitutional Law Conference, Gilbert + Tobin Centre of Public Law, UNSW",
-   "category": "Upcoming Conferences",
-   "organiser": "Gilbert + Tobin Centre of Public Law, University of New South Wales",
-   "deadline": "2027-02-05",
-   "deadline_type": "event_date",
-   "evidence": "to be held in hybrid format on 5 February 2027",
-   "official_url": null,
-   "summary": "Hybrid constitutional law conference on 5 February 2027, supported by the Australian Association of Constitutional Law and Federation Press. Registration is open.",
-   "tags": [
-    "constitutional law",
-    "Australia",
-    "conference",
-    "registration",
-    "public law"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
-   "review": {
-    "status": "pending"
-   }
-  },
-  {
-   "id": "bc101e1104e01a85",
-   "title": "ICON•S 2027 Annual Conference call for submissions",
-   "category": "Call for Papers",
-   "organiser": "International Society of Public Law (ICON•S)",
-   "deadline": "2027-02-15",
-   "deadline_type": "submission",
-   "evidence": "Submissions close on 15 February 2027.",
-   "official_url": "https://www.icon-society.org/call-for-submissions/",
-   "summary": "Submissions invited for the 2027 ICON•S Annual Conference at Academia Sinica, Taipei, 30 June–2 July 2027, on global public law trajectories.",
-   "tags": [
-    "public law",
-    "comparative constitutional law",
-    "ICON-S",
-    "Taipei",
-    "conference"
-   ],
-   "needs_check": false,
-   "flags": [],
-   "source_id": "iconnect",
-   "source_name": "IACL-AIDC / ICON-S Blog",
-   "source_tier": "aggregator",
-   "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-14/",
-   "published": "2026-12-14T14:28:49.000Z",
-   "also_listed_at": [],
-   "first_seen": "2026-12-20T02:12:08.495Z",
    "review": {
     "status": "pending"
    }
