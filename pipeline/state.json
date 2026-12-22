@@ -479,6 +479,176 @@
    "hash": "68f236b9b91b9fbe",
    "entries": [],
    "extracted_at": "2026-12-20T16:16:47.515Z"
+  },
+  "https://opiniojuris.org/2026/12/22/repatriating-women-but-not-men-discrimination-in-europes-response-to-alleged-isis-affiliates-abroad/": {
+   "hash": "a9e32bcf7a0f3071",
+   "entries": [],
+   "extracted_at": "2026-12-22T14:33:25.750Z"
+  },
+  "https://opiniojuris.org/2026/12/22/the-makkah-alliances-first-test-collective-self-defense-against-the-houthis/": {
+   "hash": "66b6b89bd9c54692",
+   "entries": [],
+   "extracted_at": "2026-12-22T14:33:25.993Z"
+  },
+  "https://opiniojuris.org/2026/12/22/who-pays-for-the-climate-wrong/": {
+   "hash": "ae581820c7f605fe",
+   "entries": [],
+   "extracted_at": "2026-12-22T14:33:26.005Z"
+  },
+  "https://www.iconnectblog.com/constitutional-equality-under-attack-how-anti-egalitarianism-drives-democratic-backsliding/": {
+   "hash": "9b866ccb7a47e5f4",
+   "entries": [],
+   "extracted_at": "2026-12-22T14:33:27.641Z"
+  },
+  "https://www.iconnectblog.com/whats-new-week-of-december-21/": {
+   "hash": "904a05d8724df8bd",
+   "entries": [
+    {
+     "id": "5cb01489d6a1f713",
+     "title": "4th International Forum on Asian Laws: Morality of Asian Laws",
+     "category": "Call for Papers",
+     "organiser": "Oxford Programme in Asian Laws",
+     "deadline": "2027-02-15",
+     "deadline_type": "abstract",
+     "evidence": "Abstracts of 400 words are due by 15 February 2027.",
+     "official_url": "https://www.law.ox.ac.uk/content/news/call-papers-4th-international-forum-asian-laws-morality-asian-laws",
+     "summary": "Call for 400-word abstracts for a forum on the morality of Asian laws, to be held in Hanoi, Vietnam, 22–23 July 2027.",
+     "tags": [
+      "Asian laws",
+      "legal theory",
+      "comparative law",
+      "morality",
+      "Vietnam"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    },
+    {
+     "id": "a8cfd34de3a62943",
+     "title": "International conference on 'Citizenship Dilemma'",
+     "category": "Upcoming Conferences",
+     "organiser": "Laboratory of International and European Law (LADIE), University of Côte d'Azur",
+     "deadline": "2027-04-15",
+     "deadline_type": "event_date",
+     "evidence": "to be held in Nice, France, on 15–16 April 2027",
+     "official_url": "https://ladie.univ-cotedazur.fr/international-conference-citizenship-dilemma-organised-as-part-of-the-demig-research-project",
+     "summary": "International conference on citizenship dilemmas in Nice, France, 15–16 April 2027, part of the DEMIG research project.",
+     "tags": [
+      "citizenship",
+      "international law",
+      "European law",
+      "migration"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    },
+    {
+     "id": "f1e01aa64237f9a4",
+     "title": "Family Law Early Career Colloquium 2027",
+     "category": "Call for Papers",
+     "organiser": "Max Planck Institute for Comparative and International Private Law",
+     "deadline": "2027-02-15",
+     "deadline_type": "submission",
+     "evidence": "Submissions are due by 15 February 2027.",
+     "official_url": "https://law.mpg.de/event/family-law-early-career-colloquium-2027/",
+     "summary": "Applications from early career researchers for a family law colloquium in Hamburg, 3–4 June 2027.",
+     "tags": [
+      "family law",
+      "private law",
+      "early career",
+      "comparative law"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    },
+    {
+     "id": "4c0adc18d12b82e0",
+     "title": "Symposium on 'Public International Law and its Histories of Violence'",
+     "category": "Call for Papers",
+     "organiser": "Nottingham International Law and Security Centre, University of Nottingham School of Law",
+     "deadline": "2027-02-15",
+     "deadline_type": "abstract",
+     "evidence": "The last date of submission is 15 February 2027.",
+     "official_url": null,
+     "summary": "Call for abstracts for a two-day symposium on public international law and histories of violence, 5–6 May 2027.",
+     "tags": [
+      "public international law",
+      "history",
+      "violence",
+      "security"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    },
+    {
+     "id": "170cb5fbdfbe2bae",
+     "title": "Annual Privacy Forum 2027",
+     "category": "Call for Papers",
+     "organiser": "University of Tilburg and University of Salzburg",
+     "deadline": "2027-03-31",
+     "deadline_type": "submission",
+     "evidence": "The deadline for submitting papers is 31 March 2027.",
+     "official_url": "https://privacyforum.eu/callforpapers.html",
+     "summary": "Call for papers for the Annual Privacy Forum, to be held 23–24 September 2027.",
+     "tags": [
+      "privacy",
+      "data protection",
+      "digital rights",
+      "technology law"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    },
+    {
+     "id": "9727c4901ac733d7",
+     "title": "Oxford Summer Seminar in Constitutional Process and Design 2027",
+     "category": "Upcoming Conferences",
+     "organiser": "Oxford Summer Seminar",
+     "deadline": "2027-01-15",
+     "deadline_type": "application",
+     "evidence": "taking applications for summer 2027, due by January 15, 2027.",
+     "official_url": "https://www.quillproject.net/pages/summer-seminar",
+     "summary": "Applications open for the summer 2027 seminar on constitutional process and design.",
+     "tags": [
+      "constitutional law",
+      "constitutional design",
+      "summer school"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-21/",
+     "published": "2026-12-21T04:10:37.000Z"
+    }
+   ],
+   "extracted_at": "2026-12-22T14:33:34.823Z"
   }
  }
 }
