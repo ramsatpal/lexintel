@@ -486,9 +486,9 @@
    "extracted_at": "2026-12-22T14:33:25.750Z"
   },
   "https://opiniojuris.org/2026/12/22/the-makkah-alliances-first-test-collective-self-defense-against-the-houthis/": {
-   "hash": "66b6b89bd9c54692",
+   "hash": "862da0247defb071",
    "entries": [],
-   "extracted_at": "2026-12-22T14:33:25.993Z"
+   "extracted_at": "2026-12-23T14:16:12.863Z"
   },
   "https://opiniojuris.org/2026/12/22/who-pays-for-the-climate-wrong/": {
    "hash": "ae581820c7f605fe",
@@ -649,6 +649,16 @@
     }
    ],
    "extracted_at": "2026-12-22T14:33:34.823Z"
+  },
+  "https://opiniojuris.org/2026/12/23/after-burdov-banca-sistema-and-the-future-of-the-right-to-enforcement-in-an-age-of-fiscal-scarcity/": {
+   "hash": "e37cb186a87b137b",
+   "entries": [],
+   "extracted_at": "2026-12-23T14:16:13.113Z"
+  },
+  "https://opiniojuris.org/2026/12/23/electing-a-judge-is-the-easy-part-what-justice-ndungus-election-asks-of-kenya/": {
+   "hash": "efbb2776686637b2",
+   "entries": [],
+   "extracted_at": "2026-12-23T14:16:13.263Z"
   }
  }
 }
