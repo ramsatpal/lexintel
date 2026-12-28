@@ -674,6 +674,110 @@
    "hash": "ff74ee6572894ead",
    "entries": [],
    "extracted_at": "2026-12-26T23:55:24.777Z"
+  },
+  "https://www.iconnectblog.com/could-the-u-s-supreme-court-criminalize-homophobia-lessons-from-brazil/": {
+   "hash": "5c2daa32f9cf4ff9",
+   "entries": [],
+   "extracted_at": "2026-12-28T17:12:27.781Z"
+  },
+  "https://www.iconnectblog.com/whats-new-week-of-december-28/": {
+   "hash": "9c8e13b32ad94406",
+   "entries": [
+    {
+     "id": "3632e5afc6dfc752",
+     "title": "Asian Journal of Legal Education special issue in honour of Professor Mahendra Pal Singh",
+     "category": "Call for Papers",
+     "organiser": "Asian Journal of Legal Education",
+     "deadline": "2027-03-31",
+     "deadline_type": "submission",
+     "evidence": "The deadline for submissions of manuscripts for the July 2027 issue is 31 March 2027",
+     "official_url": null,
+     "summary": "Special issue honouring Professor Mahendra Pal Singh. Manuscripts for the July 2027 issue are due 31 March 2027; for the January 2028 issue, 30 September 2027.",
+     "tags": [
+      "legal education",
+      "special issue",
+      "call for papers"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-28/",
+     "published": "2026-12-28T09:00:00.000Z"
+    },
+    {
+     "id": "62cb701b110d1046",
+     "title": "National Law School of India Review Vol 38(2), 2027",
+     "category": "Call for Papers",
+     "organiser": "National Law School of India University",
+     "deadline": null,
+     "deadline_type": "none",
+     "evidence": null,
+     "official_url": "https://www.nls.ac.in/research/nlsiu-journals-call-for-papers/",
+     "summary": "Invitation for contributions to Volume 38(2) of the National Law School of India Review, 2027. No deadline stated in the post.",
+     "tags": [
+      "law journal",
+      "call for papers",
+      "Indian law"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-28/",
+     "published": "2026-12-28T09:00:00.000Z"
+    },
+    {
+     "id": "31b3ceb60d359efe",
+     "title": "GNLU Student Law Review Volume VIII",
+     "category": "Call for Papers",
+     "organiser": "GNLU Student Law Review",
+     "deadline": "2027-01-04",
+     "deadline_type": "submission",
+     "evidence": "The deadline for submissions is 4 January 2027.",
+     "official_url": "https://voelkerrechtsblog.org/calls-for-papers/gnlu-student-law-review-volume-viii/",
+     "summary": "Student-edited law review inviting submissions for Volume VIII, scheduled for publication in August 2027.",
+     "tags": [
+      "student law review",
+      "call for papers",
+      "law journal"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-28/",
+     "published": "2026-12-28T09:00:00.000Z"
+    },
+    {
+     "id": "303e5dc35051adca",
+     "title": "Völkerrechtsblog 'Women in International Law' symposium, Vol. 6: Trans Women and International Law",
+     "category": "Call for Papers",
+     "organiser": "Völkerrechtsblog",
+     "deadline": "2027-01-31",
+     "deadline_type": "submission",
+     "evidence": "The deadline for submissions is 31 January 2027.",
+     "official_url": "https://voelkerrechtsblog.org/calls-for-papers/women-in-international-law-vol-6-trans-women-and-international-law/",
+     "summary": "Sixth edition of the annual Women in International Law symposium, focusing on trans women and international law.",
+     "tags": [
+      "international law",
+      "gender",
+      "symposium",
+      "call for papers"
+     ],
+     "needs_check": false,
+     "flags": [],
+     "source_id": "iconnect",
+     "source_name": "IACL-AIDC / ICON-S Blog",
+     "source_tier": "aggregator",
+     "source_post_url": "https://www.iconnectblog.com/whats-new-week-of-december-28/",
+     "published": "2026-12-28T09:00:00.000Z"
+    }
+   ],
+   "extracted_at": "2026-12-28T17:12:32.674Z"
   }
  }
 }
