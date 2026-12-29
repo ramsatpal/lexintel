@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T17:12:36.442Z",
- "today": "2026-12-28",
+ "generated_at": "2026-12-29T03:10:41.540Z",
+ "today": "2026-12-29",
  "counts": {
   "total": 14,
   "reviewed": 0,
@@ -25,7 +25,7 @@
    "tier": "aggregator",
    "ok": true,
    "posts_seen": 10,
-   "posts_extracted": 2,
+   "posts_extracted": 0,
    "posts_failed": 0,
    "entries": 10,
    "error": null
